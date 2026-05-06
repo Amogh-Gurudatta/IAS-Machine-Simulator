@@ -1,0 +1,24 @@
+# Initialize the Sum
+LOAD M(500)    # Load current TOTAL (0) into AC
+ADD M(501)     # AC = AC + N (Add 5 to AC)
+
+# Update TOTAL and prepare to decrement N
+STOR M(500)    # Store current sum back into TOTAL
+LOAD M(501)    # Load N into AC to decrease it
+
+# Decrement N
+SUB M(502)     # AC = N - 1
+STOR M(501)    # Store new N back
+
+# Loop Logic
+# If AC > 0 (meaning N is not yet 0), jump back to Step 1.
+# Since Step 1 starts at Word 0, Left side, we jump to M(000,L).
+JUMP+ M(000,L) 
+
+# End Program
+HALT M(000)    # Stop execution once N reaches 0
+
+# DATA
+DATA M(501) 4    # Value for N
+DATA M(502) 1    # Constant ONE
+DATA M(500) 0    # Initial TOTAL
